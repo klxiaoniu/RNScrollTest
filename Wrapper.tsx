@@ -1,11 +1,35 @@
-import { SafeAreaView, StyleSheet } from 'react-native';
+import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+
 import App from './App';
+
+function AppInner() {
+  const isDarkMode = useColorScheme() === 'dark';
+  const safeAreaInsets = useSafeAreaInsets();
+  return (
+    <>
+      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <View
+        style={{
+          paddingTop: safeAreaInsets.top,
+          paddingBottom: safeAreaInsets.bottom,
+          ...styles.container,
+        }}
+      >
+        <App />
+      </View>
+    </>
+  );
+}
 
 export default function Wrapper() {
   return (
-    <SafeAreaView style={styles.container}>
-      <App />
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <AppInner />
+    </SafeAreaProvider>
   );
 }
 
